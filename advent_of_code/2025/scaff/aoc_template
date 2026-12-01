@@ -1,14 +1,25 @@
 #!/bin/bash
+set -euo pipefail
 
-YEAR="$1"
-DAY="$2"
-PADDED_DAY=$(printf "%02d" "$DAY")
+if [[ $# -ne 2 || ! $1 =~ ^[0-9]{4}$ || ! $2 =~ ^[0-9]{1,2}$ ]]; then
+    echo "Usage: $0 YEAR DAY (1-25)" >&2
+    exit 1
+fi
 
-TARGET_FILE="day${PADDED_DAY}.jl"
+year=$1
+day=$((10#$2))
+if (( day < 1 || day > 25 )); then
+    echo "Day must be between 1 and 25." >&2
+    exit 1
+fi
 
-sed \
-  -e "s/{YEAR}/${YEAR}/g" \
-  -e "s/{DAY}/${DAY}/g" \
-  scaff/.aoc_template.jl > "$TARGET_FILE"
+scaffold_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+printf -v filename 'day%02d.jl' "$day"
+target="$scaffold_dir/../$filename"
 
-echo "Created $TARGET_FILE"
+# Bash will fail the redirection if the solution file already exists.
+set -o noclobber
+sed -e "s/{YEAR}/${year}/g" -e "s/{DAY}/${day}/g" \
+    "$scaffold_dir/.aoc_template.jl" > "$target"
+
+echo "Created $filename"

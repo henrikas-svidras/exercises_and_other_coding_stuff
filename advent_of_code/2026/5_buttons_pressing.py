@@ -10,7 +10,7 @@ def parse_data(lines):
     return buttons
 
 def press(value, button) -> int:
-    op = button[1:-1]  # Remove brackets
+    op = button[1:-1]
 
     if op.isdecimal():
         return int(str(value) + op)

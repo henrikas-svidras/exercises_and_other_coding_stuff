@@ -56,8 +56,6 @@ def part2(data):
     locs = {}
 
     for loc in data:
-        if not loc or not loc[0]:
-            continue
         
         x, y = Reals(f"{loc[0]}_x {loc[0]}_y")
 

@@ -48,6 +48,7 @@ def part2(data):
 
     chunk = seed[step:2*step+1][::-1]
     offset = start-1 - seed_length
+    # print(seed_length)
 
     return chunk[offset:offset+pwd_length]
 

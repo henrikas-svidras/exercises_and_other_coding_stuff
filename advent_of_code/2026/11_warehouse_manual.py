@@ -18,8 +18,8 @@ def part1(data,acc=2026):
     
     return acc
 
-def part2(data):
-    possible_ranges = [(2026, 2026)]
+def part2(data, acc=2026):
+    possible_ranges = [(acc, acc)]
     for i, line in enumerate(reversed(data)):
         op = line.split(" = ")[1]
         if op[0:3] == "acc":

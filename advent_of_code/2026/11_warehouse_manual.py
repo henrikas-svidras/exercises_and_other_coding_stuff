@@ -31,7 +31,6 @@ def part2(data, acc=2026):
             if_stat = split[1]
             acc_stat = split[0]
 
-        next_values = set()
 
         new_possible_ranges = []
         while possible_ranges:

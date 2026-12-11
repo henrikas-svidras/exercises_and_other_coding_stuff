@@ -31,7 +31,6 @@ def part2(data, acc=2026):
             if_stat = split[1]
             acc_stat = split[0]
 
-
         new_possible_ranges = []
         while possible_ranges:
             rng = possible_ranges.pop()
@@ -60,7 +59,6 @@ def part2(data, acc=2026):
 
                 if low <= high:
                     new_possible_ranges.append((low, high))
-
 
         # print(i, len(possible_values), "/", len(data))
 
